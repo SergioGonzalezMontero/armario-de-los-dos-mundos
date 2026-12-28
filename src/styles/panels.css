@@ -1,0 +1,221 @@
+/* Panel de personaje y menú de pausa. */
+
+.sk button,
+.x {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #ece2cd88;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+:is(input, .pick button, .sk button, .x):focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+#panel {
+  text-align: left;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(860px, calc(100% - 24px));
+}
+#panel h2 {
+  font:
+    700 34px/1 Grenze,
+    Georgia,
+    sans-serif;
+  margin: 0;
+}
+.sk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 2px solid var(--line);
+}
+.sk b {
+  font-size: 18px;
+}
+.sk span {
+  grid-column: 1;
+  font-size: 15px;
+}
+.sk button {
+  grid-row: 1/3;
+  grid-column: 2;
+}
+.sk button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.sk em {
+  font-style: normal;
+  letter-spacing: 2px;
+  color: #d8a544;
+}
+.sk.off {
+  opacity: 0.55;
+}
+.x {
+  float: right;
+}
+#panel h3 {
+  font:
+    700 23px/1.2 Grenze,
+    Georgia,
+    serif;
+  margin: 14px 0 4px;
+}
+#stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+}
+#stats b {
+  font:
+    700 25px/1.15 Grenze,
+    Georgia,
+    serif;
+  display: block;
+}
+#stats span {
+  font-size: 15px;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 34px;
+}
+.sk small {
+  font-size: 15px;
+  opacity: 0.75;
+}
+.x:hover,
+.sk button:not(:disabled):hover {
+  background: #ece2cd1c;
+}
+#pause {
+  left: 50%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(400px, calc(100% - 32px));
+  z-index: 5;
+}
+#pause h2 {
+  font:
+    700 36px/1 Grenze,
+    Georgia,
+    serif;
+  margin: 0 0 14px;
+}
+#pause p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  opacity: 0.75;
+}
+#pause button {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  min-height: 46px;
+}
+#pause button:not(.go) {
+  font: inherit;
+  background: none;
+  color: var(--ink);
+  border: 1.5px solid #ece2cd55;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#pause button:not(.go):hover {
+  background: #ece2cd1c;
+}
+#pause button.sure {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+#pause button:focus-visible,
+#pause input:focus-visible {
+  outline: 3px solid #e0b04c;
+  outline-offset: 2px;
+}
+#pause label {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+}
+#pause input[type='range'] {
+  width: 100%;
+  height: 34px;
+  margin: 0 0 10px;
+  accent-color: #c0562f;
+  cursor: pointer;
+}
+#pause .ck {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+#viy {
+  width: 22px;
+  height: 22px;
+  accent-color: #c0562f;
+}
+#kl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 18px;
+  text-align: left;
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+#kl dt {
+  font-weight: 700;
+}
+#kl dd {
+  margin: 0;
+}
+#shade {
+  position: absolute;
+  inset: 0;
+  background: #05080acc;
+}
+#shade[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 560px) {
+  #pause {
+    padding: 12px 20px;
+  }
+  #pause h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  #pause button {
+    min-height: 44px;
+    margin-bottom: 6px;
+  }
+  #pause p {
+    margin-top: 2px;
+  }
+  #pause {
+    width: min(560px, calc(100% - 24px));
+  }
+}

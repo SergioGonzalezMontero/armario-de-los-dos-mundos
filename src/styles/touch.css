@@ -1,0 +1,95 @@
+/* Controles táctiles. */
+
+#pad,
+#jump {
+  position: absolute;
+  bottom: 24px;
+  border-radius: 50%;
+  touch-action: none;
+  display: none;
+}
+.touch #pad,
+.touch #jump {
+  display: block;
+}
+.touch #hint {
+  bottom: 296px;
+}
+#pad {
+  left: 20px;
+  width: 128px;
+  height: 128px;
+  background: #ece2cd22;
+  border: 2px solid #ece2cd88;
+}
+#pad i {
+  opacity: 0.85;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+#jump {
+  right: 22px;
+  width: 96px;
+  height: 96px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 24px;
+}
+.tb {
+  position: absolute;
+  border-radius: 50%;
+  touch-action: none;
+  display: none;
+  border: 0;
+  width: 76px;
+  height: 76px;
+  color: #fff;
+  background: #1b3036cc;
+  font-size: 19px;
+}
+.touch .tb:not([hidden]) {
+  display: block;
+}
+#hit {
+  right: 126px;
+  bottom: 24px;
+}
+#inv {
+  right: 32px;
+  bottom: 134px;
+}
+.touch #lvup {
+  top: 132px;
+  bottom: auto;
+}
+#rol {
+  right: 122px;
+  bottom: 108px;
+  font-size: 17px;
+}
+#lok {
+  right: 40px;
+  bottom: 218px;
+  width: 62px;
+  height: 62px;
+  font-size: 16px;
+}
+#fl {
+  right: 126px;
+  bottom: 192px;
+  width: 66px;
+  height: 66px;
+  font-size: 15px;
+  line-height: 1.1;
+}
+.touch #flk {
+  display: none;
+}
