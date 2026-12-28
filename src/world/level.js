@@ -7,7 +7,15 @@ import { state } from '../core/state.js';
 import { MATERIALS, dualMaterial, smoothMaterial } from '../render/materials.js';
 import { GEOMETRIES, addMesh } from '../render/primitives.js';
 import { darkGroup, lightGroup, scene, sharedGroup } from '../render/scene.js';
-import { addCloset, addDoorLeaf, addFirefly, addIsland, addPlatform, addWall } from './builders.js';
+import {
+  addCliffFace,
+  addCloset,
+  addDoorLeaf,
+  addFirefly,
+  addIsland,
+  addPlatform,
+  addWall,
+} from './builders.js';
 import { addAltar, addChest, addPickup, addTarget } from './props.js';
 import { addSolid, lawns, occluders } from './registry.js';
 import { addHedge, addLeaves, addTree, ivyMaterial } from './vegetation.js';
@@ -173,6 +181,7 @@ addMesh(key, 'box', MATERIALS.gold, 0.1, -0.2, 0, 0.16, 0.08, 0.08);
 addIsland(0, 37.4, 51, 11);
 
 addIsland(0, 51, 62.5, 11, 2.7);
+addCliffFace(51, 62.5, 11, 0, 2.7);
 addCloset(-3.6, 43, 0);
 addTree(4.5, 39.4, 0, 0.85);
 addTree(-4.6, 39, 0, 0.7);
@@ -232,6 +241,7 @@ addPlatform(0, 3.6, 84.4, 2.2, 2.2, 'b', (t) => [
 
 /* Isla del hacha: la barricada */
 addIsland(0, 87, 101, 11, 3.6);
+addCliffFace(87, 101, 11, -0.4, 3.6);
 
 addWall(94, 5.5, 3.6);
 addTree(-4.4, 91.8, 3.6, 0.9);
@@ -290,7 +300,8 @@ for (let i = 0; i < 8; i++) {
 }
 
 addMesh(sharedGroup, 'box', MATERIALS.stone2, 0, 1.55, -101.04, 11, 3.9, 0.1);
-addWall(111, 5.5, -0.4, 1.1, 6.6, 2.3);
+/* Más ancho que el lago y más alto que un doble salto: solo se pasa por el arco. */
+addWall(111, 7, -0.4, 1.1, 8.8, 2.3);
 addCloset(2.6, 117, -0.4);
 
 {
@@ -317,6 +328,7 @@ addCloset(2.6, 117, -0.4);
 
 /* El acantilado: la hiedra solo vive en la luz */
 addIsland(0, 121, 131, 11, 3.6);
+addCliffFace(121, 131, 11, -0.4, 3.6);
 
 addTree(-4.3, 124, 3.6, 0.85);
 addTree(4.4, 129, 3.6, 0.9);
