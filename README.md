@@ -64,3 +64,8 @@ src/
 ## De un archivo a un proyecto
 
 El juego nació como un único HTML de 957 líneas, que se conserva en el primer commit. El segundo lo separa en módulos sin cambiar cómo se juega.
+
+
+## Licencia
+
+Todos los derechos reservados. El código se puede consultar, pero no copiar ni usar con fines comerciales sin permiso. Los detalles están en [LICENSE](LICENSE).
