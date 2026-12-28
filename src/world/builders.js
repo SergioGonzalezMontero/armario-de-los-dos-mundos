@@ -84,20 +84,26 @@ export function addIsland(x, start, end, width, top = 0, worldId = null, bare) {
   }
 }
 
+/**
+ * Colisión de un escalón entre dos alturas del nivel.
+ * Las islas solo chocan en su capa superior; cuando se puede llegar a su base, hace falta cerrarla.
+ */
+export function addCliffFace(start, end, width, bottom, top) {
+  addSolid(0, bottom, (start + end) / 2, width, top - bottom, end - start);
+}
+
 export function addWall(distance, halfWidth, top, gap = 1.1, height = 3.1, openingHeight = height) {
   const sideWidth = halfWidth - gap;
   for (const q of [-1, 1]) {
     const x = q * (gap + sideWidth / 2);
     addSolid(x, top, distance, sideWidth, height, 0.7);
     const m = paintMaterial(MATERIALS.stone.clone(), 0.7, 2);
-    m.transparent = true;
     dualColors.push([m.color, new THREE.Color('#8d857a'), new THREE.Color('#3a474b')]);
     addMesh(sharedGroup, 'box', m, x, top + height / 2, -distance, sideWidth, height, 0.7);
     addMesh(sharedGroup, 'box', m, x, top + height + 0.12, -distance, sideWidth + 0.2, 0.28, 0.95);
   }
 
   const lintelMaterial = paintMaterial(MATERIALS.stone2.clone(), 0.7, 2);
-  lintelMaterial.transparent = true;
   dualColors.push([lintelMaterial.color, new THREE.Color('#716a60'), new THREE.Color('#2a363a')]);
   const lintelHeight = height - openingHeight + 0.6;
   addMesh(
