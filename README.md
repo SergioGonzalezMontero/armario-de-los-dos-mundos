@@ -1,4 +1,5 @@
 # El armario de los dos mundos
+**[Jugar en el navegador](https://sergiogonzalezmontero.github.io/armario-de-los-dos-mundos/)**
 
 Juego de acción, aventura y puzles en 3D para el navegador. Un mismo lugar existe en dos versiones, la luz y las tinieblas, y se cruza de una a otra a través de armarios. En las tinieblas hay caminos que en la luz no existen, pero la oscuridad roba la cordura.
 
@@ -64,7 +65,6 @@ src/
 ## De un archivo a un proyecto
 
 El juego nació como un único HTML de 957 líneas, que se conserva en el primer commit. El segundo lo separa en módulos sin cambiar cómo se juega.
-
 
 ## Licencia
 
