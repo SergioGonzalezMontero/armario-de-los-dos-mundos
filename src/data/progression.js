@@ -32,7 +32,7 @@ export const SKILLS = {
   ],
   invisible: [
     'Hacerte invisible',
-    'Pulsa Q para que nadie te vea.',
+    'Pulsa R para que nadie te vea.',
     ['Dura 4 segundos', 'Dura 6,5 segundos', 'Dura 9 segundos'],
   ],
   volar: [

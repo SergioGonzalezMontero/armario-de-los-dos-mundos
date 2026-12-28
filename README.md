@@ -33,11 +33,11 @@ La primera vez, la prueba en navegador necesita `npx playwright install chromium
 | ----------------- | --------------------------- | ------ | ---------------- |
 | WASD              | Moverse                     | E      | Cambiar de arma  |
 | Ratón             | Mirar                       | F      | Frasco de vida   |
-| Clic o J          | Atacar                      | Q      | Invisibilidad    |
+| Clic o J          | Atacar                      | R      | Invisibilidad    |
 | Clic derecho      | Apuntar con el arco         | V      | Primera persona  |
 | Espacio           | Saltar; mantener para volar | Tab    | Equipo y mejoras |
 | Mayús             | Esquivar                    | Escape | Pausa            |
-| Botón central o T | Fijar enemigo               | C      | Centrar cámara   |
+| Q o botón central | Fijar enemigo               | C      | Centrar cámara   |
 
 En pantallas táctiles aparecen una palanca y botones.
 

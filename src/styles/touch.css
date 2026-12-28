@@ -1,24 +1,33 @@
-/* Controles táctiles. */
+/* Controles táctiles y disposición para móvil. */
 
+html {
+  touch-action: manipulation;
+}
+
+/* Los avisos comparten un hueco fijo bajo los indicadores: nunca tapan al personaje ni los botones. */
+.touch {
+  --notice-top: 150px;
+}
+
+/* Palanca y botones, agrupados en las esquinas inferiores */
 #pad,
-#jump {
+#jump,
+.tb {
   position: absolute;
-  bottom: 24px;
+  display: none;
   border-radius: 50%;
   touch-action: none;
-  display: none;
 }
 .touch #pad,
-.touch #jump {
+.touch #jump,
+.touch .tb:not([hidden]) {
   display: block;
 }
-.touch #hint {
-  bottom: 296px;
-}
 #pad {
-  left: 20px;
-  width: 128px;
-  height: 128px;
+  left: 16px;
+  bottom: 24px;
+  width: 116px;
+  height: 116px;
   background: #ece2cd22;
   border: 2px solid #ece2cd88;
 }
@@ -27,69 +36,180 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 54px;
-  height: 54px;
-  margin: -27px;
+  width: 50px;
+  height: 50px;
+  margin: -25px;
   border-radius: 50%;
   background: var(--paper);
 }
 #jump {
-  right: 22px;
-  width: 96px;
-  height: 96px;
+  right: 14px;
+  bottom: 20px;
+  width: 88px;
+  height: 88px;
   border: 0;
   background: var(--red);
   color: #fff;
   box-shadow: 0 0 0 1px var(--line);
-  font-size: 24px;
+  font-size: 22px;
 }
 .tb {
-  position: absolute;
-  border-radius: 50%;
-  touch-action: none;
-  display: none;
+  width: 64px;
+  height: 64px;
+  padding: 0;
   border: 0;
-  width: 76px;
-  height: 76px;
   color: #fff;
   background: #1b3036cc;
-  font-size: 19px;
-}
-.touch .tb:not([hidden]) {
-  display: block;
-}
-#hit {
-  right: 126px;
-  bottom: 24px;
-}
-#inv {
-  right: 32px;
-  bottom: 134px;
-}
-.touch #lvup {
-  top: 132px;
-  bottom: auto;
-}
-#rol {
-  right: 122px;
-  bottom: 108px;
-  font-size: 17px;
-}
-#lok {
-  right: 40px;
-  bottom: 218px;
-  width: 62px;
-  height: 62px;
-  font-size: 16px;
-}
-#fl {
-  right: 126px;
-  bottom: 192px;
-  width: 66px;
-  height: 66px;
+  font: inherit;
   font-size: 15px;
   line-height: 1.1;
 }
+#hit {
+  right: 110px;
+  bottom: 18px;
+  width: 70px;
+  height: 70px;
+  font-size: 17px;
+}
+#rol {
+  right: 102px;
+  bottom: 96px;
+}
+#inv {
+  right: 26px;
+  bottom: 118px;
+}
+#fl {
+  right: 174px;
+  bottom: 134px;
+  width: 54px;
+  height: 54px;
+  padding: 0 6px;
+  font-size: 13px;
+}
+#lok {
+  right: 98px;
+  bottom: 170px;
+  width: 54px;
+  height: 54px;
+  font-size: 14px;
+}
+
+/* Indicadores compactos */
+.touch .hud {
+  top: 10px;
+  left: 10px;
+  right: 168px;
+  gap: 6px;
+}
+.touch .hud nav {
+  top: 10px;
+  right: 10px;
+}
+.touch #vit {
+  width: 150px;
+  gap: 3px;
+}
+.touch .bar {
+  height: 20px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.touch #sab,
+.touch #xpw {
+  height: 17px;
+  font-size: 12px;
+  line-height: 17px;
+}
+.touch .tag,
+.touch #weap {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 14px;
+}
+.touch .tag svg {
+  width: 17px;
+  height: 17px;
+}
+.touch .hud .big {
+  font-size: 16px;
+}
 .touch #flk {
   display: none;
+}
+
+/* Avisos: uno cada vez, pequeños y siempre en el mismo sitio */
+.touch #hint,
+.touch #ban {
+  top: var(--notice-top);
+  bottom: auto;
+  max-width: min(400px, calc(100% - 24px));
+  background: #0d1214c7;
+}
+.touch #hint {
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.touch #ban {
+  padding: 6px 16px 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.touch #ban b {
+  font-size: 20px;
+}
+.touch #ban:not([hidden]) ~ #hint {
+  visibility: hidden;
+}
+.touch #boss {
+  top: var(--notice-top);
+  width: min(360px, calc(100% - 24px));
+}
+.touch #boss b {
+  font-size: 17px;
+}
+.touch #boss div {
+  height: 9px;
+  margin-top: 2px;
+}
+.touch #boss:not([hidden]) ~ #ban,
+.touch #boss:not([hidden]) ~ #hint {
+  top: calc(var(--notice-top) + 38px);
+}
+
+/* Subida de nivel: basta el número, el detalle está en el panel */
+.touch #lvup {
+  top: 62px;
+  right: 10px;
+  bottom: auto;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+}
+.touch #lvup b {
+  font-size: 17px;
+}
+.touch #lvs {
+  display: none;
+}
+
+@media (orientation: landscape) {
+  .touch {
+    --notice-top: 74px;
+  }
+  /* Entre la palanca y los botones, sin llegar a ninguno */
+  .touch #hint,
+  .touch #ban,
+  .touch #boss {
+    max-width: min(400px, calc(100% - 340px));
+  }
+  #fl {
+    right: 188px;
+    bottom: 26px;
+  }
+  #lok {
+    right: 174px;
+    bottom: 92px;
+  }
 }

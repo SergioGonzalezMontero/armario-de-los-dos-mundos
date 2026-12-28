@@ -1,6 +1,7 @@
 /**
  * Pistas según el lugar y lo que ya se ha conseguido.
  */
+import { isTouch } from '../core/device.js';
 import { byId } from '../core/dom.js';
 import { player, state } from '../core/state.js';
 import { crate } from '../world/level.js';
@@ -94,11 +95,19 @@ function placeHint() {
   return text;
 }
 
+/** En pantallas táctiles las pistas se retiran solas para dejar ver el juego. */
+const TOUCH_HINT_SECONDS = 6;
+let shownAt = 0;
+
 export function drawHint() {
   const text = currentHint();
+  const element = byId('hint');
   if (text !== state.shownHint) {
     state.shownHint = text;
-    byId('hint').textContent = text || byId('hint').textContent;
-    byId('hint').hidden = !text;
+    shownAt = state.time;
+    element.textContent = text || element.textContent;
+    element.hidden = !text;
+  } else if (isTouch && state.time - shownAt > TOUCH_HINT_SECONDS) {
+    element.hidden = true;
   }
 }

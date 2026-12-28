@@ -4,7 +4,6 @@
 import { byId } from '../core/dom.js';
 import { input, keysDown, player, state } from '../core/state.js';
 import { swapWeapon } from '../gameplay/combat.js';
-import { die } from '../gameplay/lifecycle.js';
 import { toggleLock } from '../gameplay/targeting.js';
 import { stick } from './stick.js';
 import { cameraBehindPlayer, setFirstPerson } from '../render/camera.js';
@@ -52,7 +51,7 @@ addEventListener('keydown', (e) => {
       input.attack = true;
     }
 
-    if (e.code === 'KeyQ') {
+    if (e.code === 'KeyR') {
       input.hide = true;
     }
 
@@ -68,7 +67,7 @@ addEventListener('keydown', (e) => {
       input.roll = true;
     }
 
-    if (e.code === 'KeyT') {
+    if (e.code === 'KeyQ') {
       toggleLock();
     }
 
@@ -88,10 +87,6 @@ addEventListener('keydown', (e) => {
 
   if (e.code === 'Space' && state.mode === 'play' && !e.repeat) {
     input.jump = player.jumpHeld = true;
-  }
-
-  if (e.code === 'KeyR' && !e.repeat && state.mode === 'play') {
-    die();
   }
 
   keysDown.add(e.code);
