@@ -8,11 +8,13 @@ import { MATERIALS, dualMaterial, smoothMaterial } from '../render/materials.js'
 import { GEOMETRIES, addMesh } from '../render/primitives.js';
 import { darkGroup, lightGroup, scene, sharedGroup } from '../render/scene.js';
 import {
+  addBarrier,
   addCliffFace,
   addCloset,
   addDoorLeaf,
   addFirefly,
   addIsland,
+  addLedge,
   addPlatform,
   addWall,
 } from './builders.js';
@@ -24,7 +26,8 @@ import { waterMaterial } from './water.js';
 /* Isla 1: la puerta */
 addIsland(0, -5, 14, 11);
 
-addWall(9, 5.5, 0);
+addWall(9, 7, 0);
+addLedge(sharedGroup, 9, 5.5, 7, 0);
 addCloset(3.4, 4, 0);
 addCloset(-3.4, 12.6, 0);
 addSolid(0, 0, 9, 2.2, 3.1, 0.5, 'a');
@@ -112,7 +115,8 @@ for (let i = 0; i < 4; i++) {
 /* Isla 2: la llave */
 addIsland(0, 21, 35, 12);
 
-addWall(31, 6, 0);
+addWall(31, 7.5, 0);
+addLedge(sharedGroup, 31, 6, 7.5, 0);
 addCloset(4, 26.5, 0);
 addTree(-4.8, 23, 0, 0.9);
 addTree(5, 33.2, 0, 0.8);
@@ -187,8 +191,10 @@ addTree(4.5, 39.4, 0, 0.85);
 addTree(-4.6, 39, 0, 0.7);
 addMesh(sharedGroup, 'box', MATERIALS.stone2, 0, 1.25, -50.97, 11.02, 2.3, 0.1);
 addSolid(0, 2.7, 51.7, 11, 2.2, 1.4, 'a');
-addHedge(-5.4, 5.4, 2.7, 4.75, 51.7, 1700);
-addMesh(lightGroup, 'box', MATERIALS.hedge, 0, 3.6, -51.7, 10.6, 1.8, 1);
+addHedge(-6.9, 6.9, 2.7, 4.75, 51.7, 1700);
+addMesh(lightGroup, 'box', MATERIALS.hedge, 0, 3.6, -51.7, 13.6, 1.8, 1);
+addLedge(lightGroup, 51.7, 5.5, 7, 2.7);
+addBarrier(51.7, 5.5, 2.7, 2.2, 'a');
 
 for (let i = 0; i < 16; i++) {
   addMesh(
@@ -235,7 +241,8 @@ addTree(2.7, 76.8, 3, 0.65);
 addPlatform(0, 3.1, 80.6, 2.2, 2.2, 'b', (t) => [0, Math.sin(t) * 0.45, 0]);
 addPlatform(0, 3.6, 84.4, 2.2, 2.2, 'b', (t) => [
   Math.sin(t * 1.1) * 1.7 * state.hiddenPlatformRise,
-  (state.hiddenPlatformRise - 1) * 5,
+  /* dormida queda por debajo del límite de caída: nadie puede quedarse atrapado encima */
+  (state.hiddenPlatformRise - 1) * 14,
   0,
 ]);
 
@@ -243,7 +250,8 @@ addPlatform(0, 3.6, 84.4, 2.2, 2.2, 'b', (t) => [
 addIsland(0, 87, 101, 11, 3.6);
 addCliffFace(87, 101, 11, -0.4, 3.6);
 
-addWall(94, 5.5, 3.6);
+addWall(94, 7, 3.6);
+addLedge(sharedGroup, 94, 5.5, 7, 3.6);
 addTree(-4.4, 91.8, 3.6, 0.9);
 addTree(4.5, 88.6, 3.6, 0.75);
 export const barricade = addSolid(0, 3.6, 94, 2.2, 3.1, 0.5);
@@ -301,7 +309,8 @@ for (let i = 0; i < 8; i++) {
 
 addMesh(sharedGroup, 'box', MATERIALS.stone2, 0, 1.55, -101.04, 11, 3.9, 0.1);
 /* Más ancho que el lago y más alto que un doble salto: solo se pasa por el arco. */
-addWall(111, 7, -0.4, 1.1, 8.8, 2.3);
+addWall(111, 8, -0.4, 1.1, 8.8, 2.3);
+addLedge(sharedGroup, 111, 6.5, 8, -0.4);
 addCloset(2.6, 117, -0.4);
 
 {
@@ -368,8 +377,10 @@ addTree(4.4, 137.4, 9, 0.7);
 /* El corredor del vigilante */
 addSolid(0, 9, 141, 11, 4.8, 1.4, 'a');
 
-addHedge(-5.4, 5.4, 9, 13.6, 141, 2900);
-addMesh(lightGroup, 'box', MATERIALS.hedge, 0, 11.3, -141, 10.6, 4.4, 1);
+addHedge(-6.9, 6.9, 9, 13.6, 141, 2900);
+addMesh(lightGroup, 'box', MATERIALS.hedge, 0, 11.3, -141, 13.6, 4.4, 1);
+addLedge(lightGroup, 141, 5.5, 7, 9);
+addBarrier(141, 5.5, 9, 4.8, 'a');
 
 for (const q of [-1, 1]) {
   for (let i = 0; i < 4; i++) {

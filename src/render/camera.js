@@ -8,7 +8,7 @@ import { settings } from '../core/settings.js';
 import { player, state } from '../core/state.js';
 import { heroMesh } from '../entities/hero-model.js';
 import { isSolidActive } from '../gameplay/physics.js';
-import { isPointerLocked } from '../input/pointer-lock.js';
+import { hasMouseLook } from '../input/pointer-lock.js';
 import { camera } from './scene.js';
 import { showMessage } from '../ui/messages.js';
 import { solids, trees } from '../world/registry.js';
@@ -101,7 +101,7 @@ export function updateCamera(dt, speed) {
         state.cameraYaw +
           Math.sin(behindOffset) * Math.min(1, speed / 5) * (player.on ? 1.5 : 0.5) * dt,
       );
-    } else if (idleTime > 0.55 && !state.attack && !isPointerLocked()) {
+    } else if (idleTime > 0.55 && !state.attack && !hasMouseLook()) {
       state.cameraYaw = wrapAngle(state.cameraYaw + behindOffset * (1 - Math.exp(-dt * 3)));
     }
 
@@ -136,7 +136,7 @@ export function updateCamera(dt, speed) {
   );
   let clearFraction = 1;
   for (const solid of solids) {
-    if (isSolidActive(solid)) {
+    if (isSolidActive(solid) && !solid.barrier) {
       const q = segmentBoxHit(
         headPosition,
         desiredPosition,

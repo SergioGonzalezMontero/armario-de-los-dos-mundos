@@ -92,6 +92,43 @@ export function addCliffFace(start, end, width, bottom, top) {
   addSolid(0, bottom, (start + end) / 2, width, top - bottom, end - start);
 }
 
+/**
+ * Prolonga una pared con colisión invisible sobre el vacío y por encima.
+ * Evita rodearla o saltarla sin resolver el puzle. Solo frena al personaje: la cámara
+ * y las flechas la ignoran.
+ */
+export function addBarrier(distance, halfWidth, bottom, height, worldId = null) {
+  const reach = 10;
+  const above = 9;
+  const options = { barrier: true };
+  for (const side of [-1, 1]) {
+    const x = side * (halfWidth + reach / 2);
+    addSolid(x, bottom - 3, distance, reach, height + above + 3, 0.7, worldId, options);
+  }
+
+  addSolid(0, bottom + height, distance, halfWidth * 2, above, 0.7, worldId, options);
+}
+
+/** Saliente de roca que sostiene lo que sobresale de la isla. */
+export function addLedge(group, distance, islandHalfWidth, halfWidth, top) {
+  const width = halfWidth - islandHalfWidth;
+  for (const side of [-1, 1]) {
+    const x = side * (islandHalfWidth + width / 2);
+    addMesh(group, 'box', MATERIALS.dirt, x, top - 0.35, -distance, width, 0.7, 1.1);
+    addMesh(
+      group,
+      'box',
+      MATERIALS.dirt2,
+      x - side * 0.25,
+      top - 1,
+      -distance,
+      width * 0.6,
+      0.7,
+      0.8,
+    );
+  }
+}
+
 export function addWall(distance, halfWidth, top, gap = 1.1, height = 3.1, openingHeight = height) {
   const sideWidth = halfWidth - gap;
   for (const q of [-1, 1]) {
@@ -118,6 +155,7 @@ export function addWall(distance, halfWidth, top, gap = 1.1, height = 3.1, openi
     1.05,
   );
   addSolid(0, top + openingHeight, distance, gap * 2, lintelHeight, 0.7);
+  addBarrier(distance, halfWidth, top, height);
 }
 
 export function addDoorLeaf(parent, width, height) {

@@ -65,7 +65,9 @@ function placeHint() {
       ? state.hero.weapons.includes('arco')
         ? 'En la roca de la izquierda arde una diana. Está demasiado lejos para la espada.'
         : 'Hay un arco clavado en la piedra.'
-      : 'Falta una piedra en el camino. Algo la retiene desde el otro mundo.';
+      : state.hero.weapons.includes('arco')
+        ? 'Falta una piedra en el camino. Vuelve a la luz y dispara a la diana.'
+        : 'Falta una piedra en el camino. Vuelve a la luz: hay un arco en esta isla.';
   } else if (distance > 87 && distance < 94) {
     text = state.hero.weapons.includes('hacha') ? 'La barricada es de madera.' : '';
   } else if (distance > 98 && distance < 111 && player.y > -1) {

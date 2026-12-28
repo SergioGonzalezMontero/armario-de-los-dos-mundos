@@ -113,7 +113,7 @@ export function moveAlongAxis(axisName, velocity, dt) {
 export const firstSolidHit = (from, to, min = 0) => {
   let nearest = 1;
   for (const solid of solids) {
-    if (isSolidActive(solid)) {
+    if (isSolidActive(solid) && !solid.barrier) {
       const q = segmentBoxHit(
         from,
         to,

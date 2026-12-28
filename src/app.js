@@ -13,7 +13,7 @@ import { mergeStaticMeshes } from './render/primitives.js';
 import { camera, darkGroup, lightGroup, sharedGroup } from './render/scene.js';
 import { drawHint } from './ui/hints.js';
 import { boot } from './ui/start-menu.js';
-import './input/mouse.js';
+import { pollMouse } from './input/mouse.js';
 import './input/touch.js';
 import './ui/pause-menu.js';
 
@@ -61,6 +61,7 @@ function loop(now) {
 
   state.lastFrameAt = now;
   pollKeyboard();
+  pollMouse(dt);
   advanceFrame(dt);
   renderFrame();
   requestAnimationFrame(loop);
